@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <title>SHOP HUY HOÀNG - AIMLOCK PRO MAX</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="bg-animated"><div class="bg-layer layer1"></div></div>
+    <div id="snow-container"></div>
+
+    <div class="live-toast" id="liveToast" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" class="live-toast-avatar" id="toastAvatar" alt="User">
+        <div class="live-toast-info">
+            <h5 id="toastUser">Nguyễn Văn A</h5>
+            <p id="toastAction">Vừa mua AIMLOCK V1</p>
+        </div>
+    </div>
+
+    <div id="musicVisualizer">
+        <button id="musicToggle" onclick="toggleAudio()"><i class="fa-solid fa-music"></i> <span>Bật Nhạc</span></button>
+        <audio id="audioPlayer" loop style="display:none;">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+        </audio>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="navigate('home')">
+                <div class="logo-icon">HB</div>
+                <span>SHOP HUY HOÀNG</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="active" onclick="navigate('home')"><i class="fa-solid fa-house"></i> Trang Chủ</a>
+                <a href="#" onclick="navigate('minigame')"><i class="fa-solid fa-gamepad"></i> Vòng Quay</a>
+                <a href="#" id="navHistory" onclick="navigate('history')" style="display:none;"><i class="fa-solid fa-scroll"></i> Lịch Sử</a>
+                <a href="#" id="navFeedback" onclick="navigate('feedback')"><i class="fa-solid fa-star"></i> Diễn Đàn</a>
+                <a href="#" id="navNaptien" onclick="navigate('naptien')" style="color:#34d399;"><i class="fa-solid fa-wallet"></i> Nạp Tiền</a>
+                <a href="#" id="navCart" onclick="navigate('cart')" style="color:#fbbf24;display:none;"><i class="fa-solid fa-cart-shopping"></i> Giỏ Hàng <span id="cartCount" style="background:#ff0055;padding:2px 8px;border-radius:12px;font-size:0.7rem;">0</span></a>
+                <a href="#" id="navAdmin" onclick="navigate('admin')" style="color:#ff0055;display:none;"><i class="fa-solid fa-user-shield"></i> Admin</a>
+                <a href="#" id="navLogin" onclick="openAuthModal()"><i class="fa-solid fa-key"></i> Đăng Nhập</a>
+                <a href="#" id="navLogout" onclick="logout()" style="display:none;color:#ef4444;"><i class="fa-solid fa-door-open"></i> Thoát</a>
+                <a href="#" id="navBalance" style="color:#7dd3fc;display:none;"></a>
+                <a href="#" onclick="showBalance()" style="color:#7dd3fc;"><i class="fa-solid fa-credit-card"></i> Kiểm Tra</a>
+                <a href="#" id="navVipStatus" style="color:#ffb703;display:none;"><i class="fa-solid fa-crown"></i> VIP</a>
+            </div>
+            <div class="nav-toggle" id="navToggle" onclick="toggleMobileNav()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="app">
+        <!-- HOME -->
+        <div id="page-home" class="page active">
+            <section class="hero">
+                <div class="banner-container">
+                    <div class="banner-img-wrapper">
+                        <img src="https://cdn.phototourl.com/free/2026-08-17-e8c55a46-7be4-4e19-b478-5f166876591f.png" alt="SHOP HUY HOÀNG BANNER" />
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <h1>SHOP HUY HOÀNG</h1>
+                    <p class="subtitle">AIMLOCK PRO - UY TÍN - GIÁ RẺ</p>
+                    <div class="hero-stats">
+                        <div class="stat-badge"><span class="pulse-dot"></span>Đang Có: <strong id="totalGames" style="color:var(--primary-glow);">0</strong> Sản Phẩm</div>
+                        <div class="stat-badge"><i class="fa-solid fa-shield-halved"></i> Bảo Hành 100%</div>
+                        <div class="stat-badge"><i class="fa-solid fa-bolt" style="color:var(--accent-gold);"></i> Giao Dịch 3s</div>
+                        <div class="stat-badge"><i class="fa-solid fa-lock" style="color:var(--accent-red);"></i> Anti-VIP PRO</div>
+                        <div class="stat-badge"><i class="fa-solid fa-shield" style="color:#ffb703;"></i> DDoS Protection</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section shop-section">
+                <div class="container">
+                    <div class="shop-controls">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" placeholder="Tìm kiếm AIMLOCK..." oninput="filterGames()" />
+                        </div>
+                        <div class="filter-sort">
+                            <div class="filter-group">
+                                <label><i class="fa-solid fa-folder-open"></i> DANH MỤC</label>
+                                <div class="category-list" id="categoryList">
+                                    <button class="category-btn active" onclick="setCategory('all', this)"><i class="fa-solid fa-border-all"></i> Tất Cả</button>
+                                    <button class="category-btn" onclick="setCategory('adr', this)"><i class="fa-brands fa-android"></i> Android</button>
+                                    <button class="category-btn" onclick="setCategory('ios', this)"><i class="fa-brands fa-apple"></i> iOS</button>
+                                </div>
+                            </div>
+                            <div class="sort-group">
+                                <label><i class="fa-solid fa-arrow-down-wide-short"></i> SẮP XẾP</label>
+                                <select id="sortSelect" onchange="filterGames()">
+                                    <option value="default">Mặc định</option>
+                                    <option value="price-asc">Giá thấp → cao</option>
+                                    <option value="price-desc">Giá cao → thấp</option>
+                                    <option value="name">Tên A - Z</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="products-grid" id="productsGrid"></div>
+                    <div id="pagination" style="display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap;"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VÒNG QUAY -->
+        <div id="page-minigame" class="page">
+            <section class="section" style="padding-top:120px;">
+                <div class="container">
+                    <div class="wheel-section">
+                        <h2 class="page-title" style="justify-content:center;color:var(--accent-gold);"><i class="fa-solid fa-gift"></i> VÒNG QUAY MAY MẮN</h2>
+                        <p style="color:var(--text-muted);margin-bottom:20px;">Quay trúng 100% Kim Cương hoặc ACC VIP!</p>
+                        <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:15px;">
+                            <span style="color:var(--text-muted);">🔄 Lượt quay: <strong id="spinCount" style="color:var(--accent-gold);">0</strong></span>
+                            <span style="color:var(--text-muted);">💰 Miễn phí khi mua ≥ 150.000đ</span>
+                        </div>
+                        <div class="wheel-container">
+                            <div class="wheel-wrapper">
+                                <div class="wheel-pointer"></div>
+                                <canvas id="wheelCanvas" width="320" height="320"></canvas>
+                            </div>
+                            <button class="btn btn-gold" onclick="spinWheel()" style="font-size:1.1rem;padding:15px 40px;"><i class="fa-solid fa-arrows-spin"></i> QUAY NGAY</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- NẠP TIỀN -->
+        <div id="page-naptien" class="page">
+            <section class="section" style="padding-top:120px;">
+                <div class="container">
+                    <h2 class="page-title"><i class="fa-solid fa-wallet" style="color:#34d399;"></i> Nạp Tiền Tự Động</h2>
+                    <div class="balance-box">
+                        <p style="font-size:1.15rem;">💳 Số dư: <strong id="napBalancePage" style="color:#34d399;font-size:1.4rem;">995.550.000đ</strong></p>
+                    </div>
+                    <div class="notice-box">
+                        <h3 style="color:var(--primary-glow);">Hướng dẫn</h3>
+                        <ul style="padding-left:20px;line-height:1.8;color:#cbd5e1;">
+                            <li>✅ Số tiền tối thiểu: 10.000đ</li>
+                            <li>✅ Nội dung CK: <code id="transferContent" style="background:rgba(0,210,255,0.2);padding:3px 10px;border-radius:6px;color:var(--secondary-neon);font-weight:bold;">NAP Tdung123</code></li>
+                            <li>✅ MB Bank: <code style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:4px;">0988888888</code></li>
+                            <li>⏱️ QR có hiệu lực trong 10 phút.</li>
+                        </ul>
+                    </div>
+                    <div id="napTab-qr" class="nap-panel">
+                        <div class="form-group">
+                            <label>Chọn mệnh giá</label>
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(100px,1fr));gap:10px;">
+                                <button type="button" class="amount-btn" onclick="selectAmount(50000)">50K</button>
+                                <button type="button" class="amount-btn" onclick="selectAmount(100000)">100K</button>
+                                <button type="button" class="amount-btn" onclick="selectAmount(200000)">200K</button>
+                                <button type="button" class="amount-btn" onclick="selectAmount(500000)">500K</button>
+                                <button type="button" class="amount-btn" onclick="selectAmount(1000000)">1.000K</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nhập số tiền (VNĐ)</label>
+                            <input type="number" id="napAmountQR" min="10000" placeholder="VD: 150000" />
+                        </div>
+                        <button class="btn btn-primary" style="width:100%;padding:15px;" onclick="generateQR()"><i class="fa-solid fa-qrcode"></i> Tạo QR</button>
+
+                        <div id="qrDisplay" style="margin-top:25px;display:none;text-align:center;padding:20px;background:rgba(5,11,20,0.8);border-radius:16px;border:1px solid var(--border-glow);">
+                            <h4 style="color:var(--secondary-neon);">💳 QUÉT QR ĐỂ CHUYỂN KHOẢN</h4>
+                            <p style="color:var(--text-muted);font-size:0.9rem;margin:8px 0;">Số tiền: <strong id="qrAmountDisplay" style="color:var(--accent-gold);">0đ</strong></p>
+                            <p style="color:var(--text-muted);font-size:0.85rem;">Nội dung: <code id="qrContentDisplay" style="background:rgba(0,210,255,0.2);padding:3px 8px;border-radius:4px;color:var(--secondary-neon);">NAP Tdung123</code></p>
+                            <div id="qrCodeContainer" style="margin:15px auto;width:200px;height:200px;background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:10px;">
+                                <canvas id="qrCanvas" width="200" height="200"></canvas>
+                            </div>
+                            <p id="qrTimer" style="color:var(--accent-red);font-weight:bold;">⏱️ Hết hạn sau: 10:00</p>
+                            <div id="napStatus" style="margin-top:15px;display:none;">
+                                <p id="napWaitMessage" style="color:var(--accent-gold);">⏳ Đang chờ xác nhận...</p>
+                                <button id="confirmTransferBtn" class="btn btn-gold" style="display:none;width:100%;padding:15px;" onclick="confirmTransfer()"><i class="fa-solid fa-check-circle"></i> Đã xác nhận chuyển khoản</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- GIỎ HÀNG -->
+        <div id="page-cart" class="page">
+            <section class="section" style="padding-top:120px;">
+                <div class="container">
+                    <h2 class="page-title"><i class="fa-solid fa-cart-shopping" style="color:#fbbf24;"></i> Giỏ Hàng</h2>
+                    <div id="cartContainer"><p style="color:var(--text-muted);">Giỏ hàng trống.</p></div>
+                    <div id="cartTotal" style="margin-top:20px;display:none;">
+                        <h3 style="color:var(--secondary-neon);">Tổng: <span id="cartTotalAmount">0đ</span></h3>
+                        <div style="margin:15px 0;">
+                            <input type="text" id="couponInput" placeholder="Mã giảm giá" style="padding:10px;border-radius:8px;border:1px solid var(--border-glow);background:rgba(5,11,20,0.8);color:#fff;width:200px;" />
+                            <button class="btn btn-primary" onclick="applyCoupon()" style="padding:10px 20px;">Áp dụng</button>
+                        </div>
+                        <p id="discountDisplay" style="color:var(--accent-gold);"></p>
+                        <button class="btn btn-gold" onclick="checkout()"><i class="fa-solid fa-credit-card"></i> Thanh Toán</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- LỊCH SỬ -->
+        <div id="page-history" class="page">
+            <section class="section" style="padding-top:120px;">
+                <div class="container">
+                    <h2 class="page-title"><i class="fa-solid fa-scroll"></i> Lịch Sử Giao Dịch</h2>
+                    <div id="historyContainer"><p style="color:var(--text-muted);">Chưa có giao dịch.</p></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- DIỄN ĐÀN -->
+        <div id="page-feedback" class="page">
+            <section class="section" style="padding-top:120px;">
+                <div class="container">
+                    <h2 class="page-title"><i class="fa-solid fa-comments"></i> Diễn Đàn</h2>
+                    <div class="feedback-form-box">
+                        <h3>📝 Để lại đánh giá</h3>
+                        <div class="form-group">
+                            <label>Tên</label>
+                            <input type="text" id="feedbackName" placeholder="Tên của bạn" value="Tdung123" />
+                        </div>
+                        <div class="form-group">
+                            <label>Nội dung</label>
+                            <textarea id="feedbackContent" rows="3" placeholder="Cảm nhận của bạn..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="addFeedback()"><i class="fa-solid fa-paper-plane"></i> Gửi</button>
+                    </div>
+                    <h3 style="margin-top:40px;color:var(--primary-glow);">Đánh giá gần đây</h3>
+                    <div class="feedback-grid" id="feedbackGrid"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ADMIN -->
+        <div id="page-admin" class="page">
+            <section class="section" style="padding-top:120px;">
+                <div class="container">
+                    <h2 class="page-title"><i class="fa-solid fa-user-shield" style="color:#ff0055;"></i> Quản Trị</h2>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                        <div class="balance-box">
+                            <h3 style="color:var(--primary-glow);">Thống kê</h3>
+                            <p>Tổng SP: <strong id="adminTotalProducts">0</strong></p>
+                            <p>Doanh thu: <strong id="adminTotalRevenue">0đ</strong></p>
+                            <p>Đơn hàng: <strong id="adminTotalOrders">0</strong></p>
+                            <p>🎁 Quà tặng spin: <strong id="adminSpinGifts">0</strong></p>
+                            <p>🛡️ Anti-VIP: <strong style="color:#10b981;">Đang bảo vệ</strong></p>
+                            <p>🚫 IP bị chặn: <strong id="adminBlockedIPs">0</strong></p>
+                        </div>
+                        <div class="balance-box">
+                            <h3 style="color:var(--primary-glow);">Thêm sản phẩm</h3>
+                            <div class="form-group">
+                                <label>Tên</label>
+                                <input type="text" id="adminProductName" placeholder="Tên sản phẩm" />
+                            </div>
+                            <div class="form-group">
+                                <label>Giá</label>
+                                <input type="number" id="adminProductPrice" placeholder="Giá" />
+                            </div>
+                            <div class="form-group">
+                                <label>Danh mục</label>
+                                <select id="adminProductCategory">
+                                    <option value="adr">Android</option>
+                                    <option value="ios">iOS</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="adminAddProduct()"><i class="fa-solid fa-plus"></i> Thêm</button>
+                        </div>
+                    </div>
+                    <div style="margin-top:30px;">
+                        <h3 style="color:var(--primary-glow);">Danh sách sản phẩm</h3>
+                        <div id="adminProductList"></div>
+                    </div>
+                    <div style="margin-top:30px;">
+                        <h3 style="color:var(--accent-gold);">🎉 Danh sách trúng thưởng</h3>
+                        <div id="adminPrizeList"><p style="color:var(--text-muted);">Chưa có.</p></div>
+                    </div>
+                    <div style="margin-top:30px;">
+                        <h3 style="color:var(--accent-red);">🚫 IP bị chặn</h3>
+                        <div id="adminBlockedIPList"><p style="color:var(--text-muted);">Chưa có.</p></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <div class="modal" id="productModal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="modal-close" onclick="closeModal('productModal')">&times;</span>
+            <div id="productDetailContent">
+                <h3 id="detailTitle" style="color:var(--primary-glow);">Tên</h3>
+                <img id="detailImg" src="" style="width:100%;max-height:250px;object-fit:cover;border-radius:12px;margin:15px 0;" alt="Product" />
+                <p id="detailDesc" style="color:var(--text-muted);">Mô tả</p>
+                <p style="font-size:1.5rem;color:var(--secondary-neon);" id="detailPrice">0đ</p>
+                <button class="btn btn-primary" onclick="addToCartFromDetail()"><i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="fileModal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="modal-close" onclick="closeModal('fileModal')">&times;</span>
+            <h3 style="color:var(--primary-glow);">📄 Thông tin sản phẩm</h3>
+            <div id="fileContent" style="background:rgba(5,11,20,0.8);padding:20px;border-radius:12px;margin:15px 0;font-family:monospace;color:var(--text-main);white-space:pre-wrap;word-break:break-all;"></div>
+            <button class="btn btn-primary" onclick="downloadFile()"><i class="fa-solid fa-download"></i> Tải file</button>
+        </div>
+    </div>
+
+    <!-- ===== AUTH MODAL ===== -->
+    <div class="modal" id="authModal">
+        <div class="modal-content" style="max-width:500px;">
+            <span class="modal-close" onclick="closeModal('authModal')">&times;</span>
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2 style="font-family:var(--font-heading);color:var(--primary-glow);text-align:center;font-size:1.5rem;margin-bottom:5px;">🔐 SHOP HUY HOÀNG</h2>
+                    <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;">Đăng nhập để mua sắm và nhận ưu đãi VIP</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">
+                        <i class="fa-solid fa-key"></i> Đăng Nhập
+                    </button>
+                    <button class="auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">
+                        <i class="fa-solid fa-user-plus"></i> Đăng Ký
+                    </button>
+                </div>
+
+                <div id="authContent">
+                    <!-- LOGIN -->
+                    <div class="auth-panel active" id="panel-login">
+                        <form onsubmit="event.preventDefault(); handleLogin();">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-user"></i> Tên đăng nhập</label>
+                                <input type="text" id="loginUsername" required placeholder="Nhập tài khoản..." />
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-lock"></i> Mật khẩu</label>
+                                <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu..." />
+                            </div>
+                            <div class="form-group" id="captchaGroupLogin">
+                                <label><i class="fa-solid fa-shield-halved"></i> Mã xác nhận (CAPTCHA)</label>
+                                <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+                                    <span id="captchaTextLogin" style="background:rgba(0,210,255,0.15);padding:10px 20px;border-radius:10px;font-weight:bold;font-size:1.3rem;letter-spacing:5px;color:var(--primary-glow);border:1px solid var(--border-glow);font-family:monospace;"></span>
+                                    <button type="button" class="btn" style="background:rgba(255,255,255,0.08);padding:8px 14px;border-radius:8px;" onclick="refreshCaptcha('login')"><i class="fa-solid fa-rotate"></i></button>
+                                </div>
+                                <input type="text" id="captchaInputLogin" placeholder="Nhập mã CAPTCHA..." style="text-transform:uppercase;" />
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem;margin-top:5px;">
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i> Đăng Nhập
+                            </button>
+                            <p style="text-align:center;color:var(--text-muted);font-size:0.75rem;margin-top:12px;">
+                                🔒 Bảo vệ bởi <strong style="color:var(--secondary-neon);">VIP DDoS Protection</strong>
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- REGISTER -->
+                    <div class="auth-panel" id="panel-register" style="display:none;">
+                        <form onsubmit="event.preventDefault(); handleRegister();">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-user"></i> Tên đăng nhập mới</label>
+                                <input type="text" id="regUsername" required placeholder="Chọn tài khoản..." />
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-lock"></i> Mật khẩu</label>
+                                <input type="password" id="regPassword" required placeholder="Nhập mật khẩu..." />
+                            </div>
+                            <div class="form-group" id="captchaGroupRegister">
+                                <label><i class="fa-solid fa-shield-halved"></i> Mã xác nhận (CAPTCHA)</label>
+                                <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+                                    <span id="captchaTextRegister" style="background:rgba(0,210,255,0.15);padding:10px 20px;border-radius:10px;font-weight:bold;font-size:1.3rem;letter-spacing:5px;color:var(--primary-glow);border:1px solid var(--border-glow);font-family:monospace;"></span>
+                                    <button type="button" class="btn" style="background:rgba(255,255,255,0.08);padding:8px 14px;border-radius:8px;" onclick="refreshCaptcha('register')"><i class="fa-solid fa-rotate"></i></button>
+                                </div>
+                                <input type="text" id="captchaInputRegister" placeholder="Nhập mã CAPTCHA..." style="text-transform:uppercase;" />
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem;margin-top:5px;">
+                                <i class="fa-solid fa-user-plus"></i> Đăng Ký
+                            </button>
+                            <p style="text-align:center;color:var(--text-muted);font-size:0.75rem;margin-top:12px;">
+                                🔒 Bảo vệ bởi <strong style="color:var(--secondary-neon);">VIP DDoS Protection</strong>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+                <div style="text-align:center;margin-top:15px;padding-top:15px;border-top:1px solid rgba(255,255,255,0.08);">
+                    <p style="color:var(--text-muted);font-size:0.8rem;">
+                        <i class="fa-solid fa-shield" style="color:var(--secondary-neon);"></i> Hệ thống bảo mật đa lớp | <span style="color:var(--primary-glow);">Anti-DDoS</span> | <span style="color:var(--accent-gold);">VIP Protection</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo"><div class="logo-icon">HB</div><span>SHOP HUY HOÀNG</span></div>
+                    <p>Hệ thống cung cấp AIMLOCK Android & iOS uy tín, bảo mật hàng đầu Việt Nam.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Liên hệ</h4>
+                    <ul><li><a href="#"><i class="fa-brands fa-rocketchat"></i> Zalo</a></li><li><a href="#"><i class="fa-brands fa-telegram"></i> Telegram</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hỗ trợ</h4>
+                    <ul><li><a href="#" onclick="openAuthModal()">Quên mật khẩu</a></li><li><a href="#" onclick="navigate('naptien')">Nạp tiền</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Thanh toán</h4>
+                    <ul><li><a href="#"><i class="fa-solid fa-building-columns"></i> MB Bank</a></li><li><a href="#"><i class="fa-solid fa-qrcode"></i> VietQR</a></li></ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>© 2026 SHOP HUY HOÀNG - AIMLOCK PRO | DDoS Protected</p></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
